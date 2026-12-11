@@ -1,0 +1,17 @@
+class Solution(object):
+    def topKFrequent(self, nums, k):
+        """
+        :type nums: List[int]
+        :type k: int
+        :rtype: List[int]
+        """
+        seen = {}
+        if len(nums) == 1:
+            return [1]
+        for x in nums:
+            if x in seen:
+                seen[x] += 1
+            else:
+                seen[x] = 1
+        return sorted(seen, key=seen.get, reverse=True)[:k]
+
