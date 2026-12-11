@@ -1,15 +1,16 @@
-class Solution {
-public:
-    vector<int> twoSum(vector<int>& nums, int target) {
-        vector<int> sum;
-        for(int i = 0; i < nums.size(); i++){
-            for(int j = i + 1; j < nums.size(); j++){
-                if(nums[i] + nums[j] == target){
-                    sum = {i, j};
-                    return sum;
-                }
-            }
-        }
-        return sum;
-    }
-};
+'''
+came back to this problem a little more than a year later,
+pivoted to python, and improved the solution with a better time
+complexity. Goes to show that there is always room for improvement.
+'''
+class Solution(object):
+    def twoSum(self, nums, target):
+        seen = {}
+        count = 0
+        complement = 0
+        while count < len(nums):
+            complement = target - nums[count]
+            if complement in seen:
+                return [seen.get(complement), count]
+            seen[nums[count]] = count
+            count += 1 
